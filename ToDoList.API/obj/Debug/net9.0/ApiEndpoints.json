@@ -1,0 +1,49 @@
+[
+  {
+    "ContainingType": "ToDoList.API.Controllers.ToDoListController",
+    "Method": "CriarTarefa",
+    "RelativePath": "api/ToDoList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "novaTarefa",
+        "Type": "ToDoList.API.Models.Tarefa",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ToDoList.API.Controllers.ToDoListController",
+    "Method": "AtualizarTarefa",
+    "RelativePath": "api/ToDoList/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "tarefa",
+        "Type": "ToDoList.API.Models.Tarefa",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ToDoList.API.Controllers.ToDoListController",
+    "Method": "GetAllTasks",
+    "RelativePath": "api/ToDoList/GetAll",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]
