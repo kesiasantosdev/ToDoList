@@ -9,7 +9,7 @@
     "Parameters": [
       {
         "Name": "novaTarefa",
-        "Type": "ToDoList.API.Models.Tarefa",
+        "Type": "ToDoList.API.DTOs.CreateUpdateTarefasDto",
         "IsRequired": true
       }
     ],
@@ -29,8 +29,24 @@
         "IsRequired": true
       },
       {
-        "Name": "tarefa",
-        "Type": "ToDoList.API.Models.Tarefa",
+        "Name": "atualizarTarefa",
+        "Type": "ToDoList.API.DTOs.CreateUpdateTarefasDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ToDoList.API.Controllers.ToDoListController",
+    "Method": "DeletarLista",
+    "RelativePath": "api/ToDoList/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
         "IsRequired": true
       }
     ],
