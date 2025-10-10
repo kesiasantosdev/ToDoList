@@ -1,21 +1,21 @@
-﻿using ToDoList.API.Data;
-using ToDoList.API.DTOs;
-using ToDoList.API.Models;
+﻿using ToDoList.API.Application.DTOs;
+using ToDoList.API.Domain.Interfaces;
+using ToDoList.API.Domain.Models;
 
-namespace ToDoList.API.Services
+namespace ToDoList.API.Application.Services
 {
     public class TarefaService
     {
-        private readonly AppDbContext _context;
+        private readonly ITarefaRepository _tarefaRepository;
 
-        public TarefaService(AppDbContext context)
+        public TarefaService(ITarefaRepository tarefaRepository)
         {
-            _context = context;
+            _tarefaRepository = tarefaRepository;
         }
 
-        public IEnumerable<TarefaResponseDto> ObterTodasAsTarefas()
+        public async Task<IEnumerable<TarefaResponseDto>> GetAllAsync()
         {
-            var tarefas = _context.Tarefas.ToList();
+            var tarefas = await _tarefaRepository.GetAllAsync();
             var tarefaResponses = tarefas.Select(tarefa => new TarefaResponseDto
             {
                 Id = tarefa.Id,
@@ -28,7 +28,7 @@ namespace ToDoList.API.Services
             return tarefaResponses;
         }
 
-        public TarefaResponseDto CriarTabela(CreateUpdateTarefasDto novaTarefa)
+        public async Task<TarefaResponseDto> AddAsync(CreateUpdateTarefasDto novaTarefa)
         {
             var tarefa = new Tarefa
             {
@@ -38,8 +38,8 @@ namespace ToDoList.API.Services
                 Concluido = false,
                 CriadoEm = DateTime.Now
             };
-            _context.Tarefas.Add(tarefa);
-            _context.SaveChanges();
+            await _tarefaRepository.AddAsync(tarefa);
+            await _tarefaRepository.SaveChangesAsync();
 
             var tarefaResponse = new TarefaResponseDto
             {
@@ -53,18 +53,19 @@ namespace ToDoList.API.Services
             return tarefaResponse;
         }
 
-        public TarefaResponseDto AtualizarTarefa(int id, CreateUpdateTarefasDto tarefaAtualizada)
+        public async Task<TarefaResponseDto> AtualizarTarefa(int id, CreateUpdateTarefasDto tarefaAtualizada)
         {
-            var tarefaExistente = _context.Tarefas.Find(id);
+            var tarefaExistente = await _tarefaRepository.GetByIdAsync(id);
             if (tarefaExistente == null)
             {
-                throw new KeyNotFoundException("Tarefa não encontrada.");
+                return null;
             }
             tarefaExistente.NomeDaTarefa = tarefaAtualizada.NomeDaTarefa;
             tarefaExistente.InicioDaTarefa = tarefaAtualizada.InicioDaTarefa;
             tarefaExistente.FimDaTarefa = tarefaAtualizada.FimDaTarefa;
             tarefaExistente.Concluido = tarefaAtualizada.Concluido;
-            _context.SaveChanges();
+            _tarefaRepository.Update(tarefaExistente);
+            await _tarefaRepository.SaveChangesAsync();
             var tarefaResponse = new TarefaResponseDto
             {
                 Id = tarefaExistente.Id,
@@ -77,15 +78,15 @@ namespace ToDoList.API.Services
             return tarefaResponse;
         }
 
-        public TarefaResponseDto DeletarTarefa(int id)
+        public async Task<bool> DeletarTarefa(int id)
         {
-            var tarefaParaDeletar = _context.Tarefas.Find(id);
+            var tarefaParaDeletar = await _tarefaRepository.GetByIdAsync(id);
             if (tarefaParaDeletar == null)
             {
-                throw new KeyNotFoundException("Tarefa não encontrada.");
+                return false;
             }
-            _context.Tarefas.Remove(tarefaParaDeletar);
-            _context.SaveChanges();
+            _tarefaRepository.Delete(tarefaParaDeletar);
+            await _tarefaRepository.SaveChangesAsync();
             var tarefaResponse = new TarefaResponseDto
             {
                 Id = tarefaParaDeletar.Id,
@@ -95,7 +96,7 @@ namespace ToDoList.API.Services
                 Concluido = tarefaParaDeletar.Concluido,
                 CriadoEm = tarefaParaDeletar.CriadoEm
             };
-            return tarefaResponse;
+            return true;
         }
     }
 }

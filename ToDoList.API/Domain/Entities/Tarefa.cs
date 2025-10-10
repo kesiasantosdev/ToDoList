@@ -1,6 +1,9 @@
-﻿namespace ToDoList.API.DTOs
+﻿using System;
+using System.Data;
+
+namespace ToDoList.API.Domain.Models
 {
-    public class TarefaResponseDto
+    public class Tarefa
     {
         public int Id { get; set; }
         public string NomeDaTarefa { get; set; } = string.Empty;

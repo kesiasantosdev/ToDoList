@@ -9,7 +9,7 @@
     "Parameters": [
       {
         "Name": "novaTarefa",
-        "Type": "ToDoList.API.DTOs.CreateUpdateTarefasDto",
+        "Type": "ToDoList.API.Application.DTOs.CreateUpdateTarefasDto",
         "IsRequired": true
       }
     ],
@@ -30,7 +30,7 @@
       },
       {
         "Name": "atualizarTarefa",
-        "Type": "ToDoList.API.DTOs.CreateUpdateTarefasDto",
+        "Type": "ToDoList.API.Application.DTOs.CreateUpdateTarefasDto",
         "IsRequired": true
       }
     ],

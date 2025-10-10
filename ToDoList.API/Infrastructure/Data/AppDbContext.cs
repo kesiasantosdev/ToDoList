@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ToDoList.API.Models;
+using ToDoList.API.Domain.Models;
 
-namespace ToDoList.API.Data
+namespace ToDoList.API.Infrastructure.Data
 {
     public class AppDbContext : DbContext
     {

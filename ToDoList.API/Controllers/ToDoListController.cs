@@ -1,10 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using ToDoList.API.Data;
-using ToDoList.API.DTOs;
-using ToDoList.API.Models;
-using ToDoList.API.Services;
+﻿using Microsoft.AspNetCore.Mvc;
+using ToDoList.API.Application.DTOs;
+using ToDoList.API.Application.Services;
 
 namespace ToDoList.API.Controllers
 {
@@ -19,23 +15,23 @@ namespace ToDoList.API.Controllers
         }
 
         [HttpPost]
-        public IActionResult CriarTarefa([FromBody] CreateUpdateTarefasDto novaTarefa)
+        public async Task<IActionResult> CriarTarefa([FromBody] CreateUpdateTarefasDto novaTarefa)
         {
-            var tarefaCriada = _tarefaService.CriarTabela(novaTarefa);
+            var tarefaCriada = await _tarefaService.AddAsync(novaTarefa);
             return Ok(tarefaCriada);
         }
 
         [HttpGet("GetAll")]
-        public IActionResult GetAllTasks()
+        public async Task<IActionResult> GetAllTasks()
         {
-            var tarefas = _tarefaService.ObterTodasAsTarefas();
+            var tarefas = await _tarefaService.GetAllAsync();
             return Ok(tarefas);
         }
 
         [HttpPut("{id}")]
-        public IActionResult AtualizarTarefa(int id, [FromBody] CreateUpdateTarefasDto atualizarTarefa)
+        public async Task<IActionResult> AtualizarTarefa(int id, [FromBody] CreateUpdateTarefasDto atualizarTarefa)
         {
-            var tarefaAtualizada = _tarefaService.AtualizarTarefa(id, atualizarTarefa);
+            var tarefaAtualizada = await _tarefaService.AtualizarTarefa(id, atualizarTarefa);
             if (tarefaAtualizada == null)
             {
                 return NotFound();
@@ -44,9 +40,9 @@ namespace ToDoList.API.Controllers
 
         }
         [HttpDelete("{id}")]
-        public IActionResult DeletarLista(int id)
+        public async Task<IActionResult> DeletarLista(int id)
         {
-            var deletarTarefa = _tarefaService.DeletarTarefa(id);
+            var deletarTarefa = await _tarefaService.DeletarTarefa(id);
             return Ok(deletarTarefa);
         }
     }
