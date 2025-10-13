@@ -1,6 +1,9 @@
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using ToDoList.API.Application.Services;
+using ToDoList.API.Application.Validators;
 using ToDoList.API.Domain.Interfaces;
 using ToDoList.API.Infrastructure.Data;
 using ToDoList.API.Infrastructure.Repositories;
@@ -16,6 +19,8 @@ builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<CreateUpdateDespesaValidator>();
 builder.Services.AddScoped<ITarefaRepository, TarefaRepository>();
 builder.Services.AddScoped<TarefaService>();
 
